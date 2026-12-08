@@ -1,6 +1,6 @@
 # swarmium-runner
 
-A dry run of an AI agent swarm with the controls of [swarmium-spec](https://www.npmjs.com/package/swarmium-spec).
+A dry run of an AI agent swarm with the controls of [swarmium-spec](https://docs.swarmium.io/sdk).
 
 - **One shared state.** Agents act in spec order. Scouts and planners write notes, other agents read them.
 - **Each action is checked.** Every action goes through `checkAction`: roles, markets, max position, daily loss limit, one agent per market per round, approval and the kill switch.
@@ -9,10 +9,16 @@ A dry run of an AI agent swarm with the controls of [swarmium-spec](https://www.
 
 Prices come from the Hyperliquid info API, the block number from Elysium (chain 99901). No API keys.
 
+## Install
+
+```sh
+npm install https://dapp.swarmium.io/sdk/swarmium-runner-0.1.0.tgz   # Node 20 or later, installs swarmium-spec too
+```
+
 ## Try it
 
 ```sh
-npx swarmium-runner examples/spec.json --rounds 2 --journal run.jsonl
+npx swarmium-runner node_modules/swarmium-runner/examples/spec.json --rounds 2 --journal run.jsonl
 ```
 
 ```

@@ -19,7 +19,7 @@
   },
   "keywords": ["swarmium", "ai-agents", "agent-swarm", "multi-agent", "elysium", "hyperliquid", "dry-run"],
   "dependencies": {
-    "swarmium-spec": "file:../swarmium-spec"
+    "swarmium-spec": "https://dapp.swarmium.io/sdk/swarmium-spec-0.1.0.tgz"
   },
   "devDependencies": {
     "@types/node": "26.1.1",

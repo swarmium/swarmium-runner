@@ -1,5 +1,3 @@
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
-
 import { applyAction, assertSpec, checkAction, emptyState, newRound, readChain, readMids, type Action, type Decision, type Spec, type State } from "swarmium-spec";
 
 /** An action without the agent field: the runner fills in the name, so an agent cannot act as another agent. */
@@ -66,14 +64,16 @@ export async function runSwarm(o: RunOptions) {
   const read = o.read ?? liveRead;
   const approve = o.approve ?? (() => false);
   const start: State = { ...emptyState(), ...o.state };
-  const past = o.journal && existsSync(o.journal) ? readFileSync(o.journal, "utf8").split("\n").filter((l) => l.trim()) : [];
+  // node:fs loads only for a journal file, so the runner also works in a browser.
+  const fs = o.journal ? await import("node:fs") : null;
+  const past = fs && o.journal && fs.existsSync(o.journal) ? fs.readFileSync(o.journal, "utf8").split("\n").filter((l) => l.trim()) : [];
   let { state, lastRound } = replay(past, start);
   if (past.length) log(`Continue from ${o.journal}: ${past.length} steps, last round ${lastRound}.`);
 
   const entries: Entry[] = [];
   const write = (e: Entry) => {
     entries.push(e);
-    if (o.journal) appendFileSync(o.journal, `${JSON.stringify(e)}\n`);
+    if (fs && o.journal) fs.appendFileSync(o.journal, `${JSON.stringify(e)}\n`);
   };
 
   const first = lastRound + 1;

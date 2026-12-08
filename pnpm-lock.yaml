@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       swarmium-spec:
-        specifier: file:../swarmium-spec
-        version: file:../swarmium-spec
+        specifier: https://dapp.swarmium.io/sdk/swarmium-spec-0.1.0.tgz
+        version: https://dapp.swarmium.io/sdk/swarmium-spec-0.1.0.tgz
     devDependencies:
       '@types/node':
         specifier: 26.1.1
@@ -936,8 +936,9 @@ packages:
     engines: {node: '>=16 || 14 >=14.17'}
     hasBin: true
 
-  swarmium-spec@file:../swarmium-spec:
-    resolution: {directory: ../swarmium-spec, type: directory}
+  swarmium-spec@https://dapp.swarmium.io/sdk/swarmium-spec-0.1.0.tgz:
+    resolution: {integrity: sha512-IE7fBcxxPTnkD/CClx2GmdryGDrLwh5H5K4jHZaHpIkDL3aHwdjzEdA4U7pzner0AbGF2ekmyRVAi28aSOzCew==, tarball: https://dapp.swarmium.io/sdk/swarmium-spec-0.1.0.tgz}
+    version: 0.1.0
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1646,7 +1647,7 @@ snapshots:
       tinyglobby: 0.2.17
       ts-interface-checker: 0.1.13
 
-  swarmium-spec@file:../swarmium-spec: {}
+  swarmium-spec@https://dapp.swarmium.io/sdk/swarmium-spec-0.1.0.tgz: {}
 
   thenify-all@1.6.0:
     dependencies:
