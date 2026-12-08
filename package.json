@@ -1,0 +1,31 @@
+{
+  "name": "swarmium-runner",
+  "version": "0.1.0",
+  "description": "Dry run of an AI agent swarm with swarmium-spec controls: one shared state, each action checked against the spec, a JSONL journal, and a run that continues from its journal without repeating an action. Orders are never sent.",
+  "license": "Apache-2.0",
+  "author": "Swarmium",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "bin": { "swarmium-runner": "dist/cli.js" },
+  "files": ["dist", "examples"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run tests/run.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepare": "tsup"
+  },
+  "keywords": ["swarmium", "ai-agents", "agent-swarm", "multi-agent", "elysium", "hyperliquid", "dry-run"],
+  "dependencies": {
+    "swarmium-spec": "file:../swarmium-spec"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.1",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
