@@ -12,7 +12,7 @@ Prices come from the Hyperliquid info API, the block number from Elysium (chain 
 ## Install
 
 ```sh
-npm install https://dapp.swarmium.io/sdk/swarmium-runner-0.1.0.tgz   # Node 20 or later, installs swarmium-spec too
+npm install https://dapp.swarmium.io/sdk/swarmium-runner-0.2.0.tgz   # Node 20 or later, installs swarmium-spec too
 ```
 
 ## Try it
@@ -35,7 +35,7 @@ Dry run: no order was sent.
 
 Run the same command again to continue from `run.jsonl`. Use `--yes` to approve each order, and `--loss-today 500` to see the Risk agent stop the swarm.
 
-The example agents show the flow. They are not a trading strategy.
+The built-in agents show how a swarm works. They are not a trading strategy.
 
 ## Your own agents
 

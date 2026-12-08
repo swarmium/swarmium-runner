@@ -5,9 +5,9 @@ import { parseArgs } from "node:util";
 
 import { assertSpec, type Action } from "swarmium-spec";
 
-import { demoAgents, runSwarm, VERSION } from "./index.js";
+import { builtinAgents, runSwarm, VERSION } from "./index.js";
 
-const HELP = `swarmium-runner ${VERSION}: run a swarm spec with the example agents, in dry run.
+const HELP = `swarmium-runner ${VERSION}: run a swarm spec with the built-in agents, in dry run.
 
   swarmium-runner <spec.json> [--rounds 3] [--journal run.jsonl] [--yes] [--loss-today 0]
 
@@ -47,7 +47,7 @@ async function main(): Promise<number> {
     return /^y(es)?$/i.test(answer.trim());
   };
 
-  const r = await runSwarm({ spec, agents: demoAgents(spec), rounds, journal: v.journal, approve: ask, state: { lossTodayUsd: loss }, log: (l) => process.stdout.write(`${l}\n`) });
+  const r = await runSwarm({ spec, agents: builtinAgents(spec), rounds, journal: v.journal, approve: ask, state: { lossTodayUsd: loss }, log: (l) => process.stdout.write(`${l}\n`) });
   process.stdout.write(`\nPositions (USD): ${JSON.stringify(r.state.positions)}${r.state.stopped ? ". The swarm is stopped." : ""}\nDry run: no order was sent.\n`);
   return 0;
 }

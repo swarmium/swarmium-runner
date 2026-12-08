@@ -4,7 +4,7 @@ import type { AgentFn } from "./run.js";
 
 type Plan = { market: string; side: "buy" | "sell"; sizeUsd: number };
 
-// Example agents, one per role. They show how a swarm works together. They are not a trading strategy.
+// Built-in agents, one per role. They show how a swarm works together. They are not a trading strategy.
 const byRole: Record<string, AgentFn> = {
   Scout: ({ market }) => [{ kind: "note", key: "mids", value: market.mids }],
   Planner: ({ spec, state }) => {
@@ -18,5 +18,8 @@ const byRole: Record<string, AgentFn> = {
   Risk: ({ spec, state }) => (state.lossTodayUsd >= spec.controls.dailyLossUsd ? [{ kind: "stop", reason: "daily loss limit" }] : []),
 };
 
-/** Agent name → example agent for its role. Other roles do nothing. */
-export const demoAgents = (spec: Spec): Record<string, AgentFn> => Object.fromEntries(spec.agents.map((a) => [a.name, byRole[a.role] ?? (() => [])]));
+/** Agent name → built-in agent for its role. Other roles do nothing. */
+export const builtinAgents = (spec: Spec): Record<string, AgentFn> => Object.fromEntries(spec.agents.map((a) => [a.name, byRole[a.role] ?? (() => [])]));
+
+/** @deprecated Use builtinAgents. Kept so that code written for v0.1.0 still works. */
+export const demoAgents = builtinAgents;

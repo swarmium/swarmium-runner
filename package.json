@@ -1,6 +1,6 @@
 {
   "name": "swarmium-runner",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dry run of an AI agent swarm with swarmium-spec controls: one shared state, each action checked against the spec, a JSONL journal, and a run that continues from its journal without repeating an action. Orders are never sent.",
   "license": "Apache-2.0",
   "author": "Swarmium",
