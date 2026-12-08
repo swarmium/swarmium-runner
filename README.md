@@ -59,7 +59,7 @@ An agent gets `{ round, spec, state, market }` and returns a list of actions: `n
 
 ## Status
 
-This is a dry run of the coordination flow. The Swarmium execution layer, which sends orders to Hyperliquid markets and transactions to Elysium, is in progress.
+Orders run in dry run. The runner checks each order, records it in the journal and does not send it to a market or to Elysium.
 
 ## Develop
 
